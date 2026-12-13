@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+
+  --color-paper: #f4f0e6;
+  --color-panel: #fffdf8;
+  --color-sidebar: #ebe4d4;
+  --color-ink: #1c1915;
+  --color-muted: #5c564c;
+  --color-faint: #6f675e;
+  --color-line: #e3d9c8;
+  --color-teal: #0c6e58;
+  --color-teal-soft: #e4f3ee;
+  --color-up: #17693c;
+  --color-up-soft: #e3f5ea;
+  --color-down: #9f2d24;
+  --color-down-soft: #fdeceb;
+  --color-amber: #8a5a12;
+
+  --shadow-card: 0 1px 2px rgb(28 25 21 / 0.05), 0 16px 40px rgb(28 25 21 / 0.06);
+}
+
+:root {
+  --series-1: #0c6e58;
+  --series-2: #b5812b;
+  --series-3: #c4543e;
+  --series-4: #3c5672;
+  --series-5: #3e6b4e;
+  --series-6: #6d4e78;
+  --series-prior: #b3aa9e;
+}
+
+html.dark {
+  --color-paper: #12110e;
+  --color-panel: #1c1a16;
+  --color-sidebar: #0e0d0b;
+  --color-ink: #f6f1e7;
+  --color-muted: #c9c0b4;
+  --color-faint: #a79e92;
+  --color-line: #34302a;
+  --color-teal: #7ed9bc;
+  --color-teal-soft: #17352e;
+  --color-up: #8fd4ae;
+  --color-up-soft: #163328;
+  --color-down: #f0b2ab;
+  --color-down-soft: #3c221e;
+  --color-amber: #e7c27a;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.28);
+
+  --series-1: #7ed9bc;
+  --series-2: #e7c27a;
+  --series-3: #f0a294;
+  --series-4: #a9c4de;
+  --series-5: #9ed4b4;
+  --series-6: #d7b6e2;
+  --series-prior: #8a8176;
+}
+
+@layer utilities {
+  .sr-only {
+    clip-path: inset(50%);
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    accent-color: var(--color-teal);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(ellipse 70% 45% at 100% -10%, color-mix(in srgb, var(--color-teal) 14%, transparent), transparent 55%),
+      radial-gradient(ellipse 50% 35% at -10% 0%, color-mix(in srgb, var(--color-amber) 12%, transparent), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-teal) 35%, transparent);
+    color: var(--color-ink);
+  }
+}
+
+@keyframes fieldnote-loading {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(420%);
+  }
+}
+
+.loading-bar {
+  width: 35%;
+  animation: fieldnote-loading 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .loading-bar {
+    width: 100%;
+    transform: none !important;
+    animation: none !important;
+  }
+}

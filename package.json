@@ -1,0 +1,41 @@
+{
+  "name": "analytics-dashboard-react",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Fieldnote — a portfolio marketing analytics dashboard by Muddassar Raza. All figures are fictional.",
+  "license": "MIT",
+  "author": "Muddassar Raza",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muddaxxar1-sys/analytics-dashboard-react.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/spa-fallback.js",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}

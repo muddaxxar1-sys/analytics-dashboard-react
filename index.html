@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Fieldnote is a portfolio analytics dashboard by Muddassar Raza. Fictional marketing data, built with React, TypeScript, Tailwind CSS, and Recharts."
+    />
+    <meta name="theme-color" content="#f4f0e6" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>Fieldnote — analytics demo</title>
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('fieldnote-theme')
+          var dark =
+            stored === 'dark' ||
+            (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) document.documentElement.classList.add('dark')
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+          var theme = document.querySelector('meta[name="theme-color"]')
+          if (theme) theme.setAttribute('content', dark ? '#12110e' : '#f4f0e6')
+        } catch (error) {
+          /* Storage can be blocked; the default light theme still renders. */
+        }
+      })()
+    </script>
+    <style>
+      html {
+        background: #f4f0e6;
+        color: #1c1915;
+      }
+      html.dark {
+        background: #12110e;
+        color: #f6f1e7;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
